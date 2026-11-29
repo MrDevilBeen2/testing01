@@ -30,7 +30,7 @@
   let batchRemaining = 0;
   let relayCursor = 0;
 
-  const validBdFormat = value => /^\\+8801[3-9]\\d{8}$/.test(value.trim());
+  const validBdFormat = value => /^\+8801[3-9]\d{8}$/.test(value.trim());
 
   function updateMetrics() {
     const max = registry?.limits?.max_events_per_session ?? 0;
