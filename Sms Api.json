@@ -1,0 +1,60 @@
+{
+  "mode": "local-simulation-only",
+  "network_sms_enabled": false,
+  "providers": [
+    {
+      "id": "demo-bd-01",
+      "name": "BD Demo Gateway",
+      "endpoint": "mock://bd-demo-01",
+      "region": "BD",
+      "response_profile": "success",
+      "enabled": true
+    },
+    {
+      "id": "demo-bd-02",
+      "name": "Bangla Sandbox",
+      "endpoint": "mock://bd-demo-02",
+      "region": "BD",
+      "response_profile": "mixed",
+      "enabled": true
+    },
+    {
+      "id": "demo-global-01",
+      "name": "Global Demo Relay",
+      "endpoint": "mock://global-demo-01",
+      "region": "Global",
+      "response_profile": "success",
+      "enabled": true
+    },
+    {
+      "id": "demo-lab-04",
+      "name": "Training Mock API",
+      "endpoint": "mock://training-04",
+      "region": "Lab",
+      "response_profile": "mixed",
+      "enabled": true
+    }
+  ],
+  "proxy_profiles": [
+    {
+      "id": "SIM-RELAY-01",
+      "label": "Simulated relay A",
+      "display_ip": "192.0.2.10"
+    },
+    {
+      "id": "SIM-RELAY-02",
+      "label": "Simulated relay B",
+      "display_ip": "198.51.100.20"
+    },
+    {
+      "id": "SIM-RELAY-03",
+      "label": "Simulated relay C",
+      "display_ip": "203.0.113.30"
+    }
+  ],
+  "limits": {
+    "max_events_per_session": 25,
+    "batch_max": 25,
+    "batch_interval_ms": 700
+  }
+}
