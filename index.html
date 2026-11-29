@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A local-only SMS API simulation and security training lab.">
+  <meta name="description" content="A local-only SMS API simulation and integration training lab.">
   <title>LearnEthicalHack · SMS API Demo Lab</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -18,39 +18,35 @@
       <section class="hero">
         <p class="eyebrow">SMS API INTEGRATION PLAYGROUND</p>
         <h1>SMS API <span>Demo Lab</span></h1>
-        <p class="intro">A realistic training dashboard for provider selection, request validation, simulated responses and delivery-event monitoring.</p>
+        <p class="intro">A modular training dashboard with a JSON-driven provider registry, request validation, provider adapters and response monitoring.</p>
       </section>
       <section class="notice" role="note">
         <strong>Simulation only</strong>
-        <span>All API entries below are fictional mock providers. No network requests are made and no SMS or OTP is sent to any phone. Batch mode is capped at 25 local demo events per page session.</span>
+        <span>All listed providers are fictional. The browser only reads the local JSON configuration; no SMS provider is contacted and no SMS or OTP is sent. Real provider credentials must be stored server-side, never in this public frontend.</span>
       </section>
       <section class="layout">
         <article class="panel compose">
-          <div class="panel-heading"><div><p class="eyebrow">01 / REQUEST BUILDER</p><h2>Configure a demo request</h2></div><span class="tag">MOCK API</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">01 / REQUEST BUILDER</p><h2>Configure a demo request</h2></div><span class="tag">MOCK ADAPTER</span></div>
           <form id="test-form">
             <label for="phone">Bangladesh test number</label>
             <input id="phone" name="phone" inputmode="tel" autocomplete="off" placeholder="+8801XXXXXXXXX" maxlength="14" required>
             <p class="hint">Format validation only. The number is never contacted.</p>
-            <label for="provider">Demo API endpoint</label>
-            <select id="provider" name="provider">
-              <option value="Demo API · BD-01">Demo API · BD-01</option>
-              <option value="Demo API · BD-02">Demo API · BD-02</option>
-              <option value="Demo API · Global-01">Demo API · Global-01</option>
-              <option value="Demo API · Sandbox-04">Demo API · Sandbox-04</option>
-            </select>
+            <label for="provider">Provider from Sms Api.json</label>
+            <select id="provider" name="provider" disabled><option>Loading demo providers…</option></select>
             <label for="message">Sample message body</label>
             <textarea id="message" name="message" rows="3" maxlength="140">Your LearnEthicalHack demo code is 123456.</textarea>
             <div class="loop-config">
               <div><label for="batch-count">Batch test events</label><input id="batch-count" type="number" min="1" max="25" value="5" inputmode="numeric"></div>
-              <p class="hint">Maximum 25 simulated events per page session. No real messages.</p>
+              <p class="hint">Maximum 25 local demo events per page session. Stop is always available.</p>
             </div>
             <div class="actions">
-              <button class="primary" id="send-btn" type="submit">Run one demo <span>↗</span></button>
-              <button class="secondary" id="loop-btn" type="button">Start batch test</button>
+              <button class="primary" id="send-btn" type="submit" disabled>Run one demo <span>↗</span></button>
+              <button class="secondary" id="loop-btn" type="button" disabled>Start batch test</button>
               <button class="danger" id="stop-btn" type="button" disabled>Stop</button>
               <button class="secondary" id="clear-btn" type="button">Clear logs</button>
             </div>
-            <p class="limit" id="limit-text">Demo allowance: 0 / 25 events this page session</p>
+            <p class="limit" id="limit-text">Loading safety limits…</p>
+            <p class="hint" id="config-state" role="status">Reading Sms Api.json…</p>
           </form>
         </article>
         <aside class="panel metrics">
@@ -59,17 +55,18 @@
           <div class="metric"><span>Mock successes</span><strong id="success">0</strong></div>
           <div class="metric"><span>Real SMS sent</span><strong class="zero">0</strong></div>
           <div class="metric"><span>Active batch</span><strong id="batch-state" class="small-value">No</strong></div>
+          <div class="metric"><span>Last simulated relay</span><strong id="proxy-state" class="small-value">—</strong></div>
           <div class="divider"></div>
-          <div class="safety"><span class="shield">✓</span><div><strong>Outbound network disabled</strong><p>Mock responses are generated locally in your browser. No API credentials are required.</p></div></div>
+          <div class="safety"><span class="shield">✓</span><div><strong>Provider adapter boundary</strong><p>Demo adapters run locally. A future live provider must be integrated on a secured backend with server-side credentials, consent checks and provider-specific request mapping.</p></div></div>
         </aside>
       </section>
       <section class="panel logs">
         <div class="panel-heading"><div><p class="eyebrow">03 / RESPONSE INSPECTOR</p><h2>Activity & delivery events</h2></div><span class="tag" id="log-state">WAITING</span></div>
-        <div class="log-head"><span>TIME</span><span>MOCK PROVIDER / DESTINATION</span><span>RESULT</span></div>
+        <div class="log-head"><span>TIME</span><span>MOCK PROVIDER / DESTINATION / RELAY</span><span>RESULT</span></div>
         <div id="log-list" class="log-list"><div class="empty">No events yet. Run a demo request to inspect the mock response flow.</div></div>
       </section>
     </main>
-    <footer><span>LearnEthicalHack</span><span>Training use · Fictional API list · No outbound SMS</span></footer>
+    <footer><span>LearnEthicalHack</span><span>Training use · JSON-driven mock API list · No outbound SMS</span></footer>
   </div>
 </body>
 </html>
