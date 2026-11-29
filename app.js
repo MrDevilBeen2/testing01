@@ -46,7 +46,7 @@
     details.append(title, sub);
     const result = document.createElement("span");
     result.className = "result";
-    result.textContent = "MOCK 200";
+    result.textContent = outcome === "simulated accepted" ? "MOCK 202" : "MOCK 422";
     row.append(time, details, result);
     logList.prepend(row);
   }
