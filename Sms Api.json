@@ -35,26 +35,10 @@
       "enabled": true
     }
   ],
-  "proxy_profiles": [
-    {
-      "id": "SIM-RELAY-01",
-      "label": "Simulated relay A",
-      "display_ip": "192.0.2.10"
-    },
-    {
-      "id": "SIM-RELAY-02",
-      "label": "Simulated relay B",
-      "display_ip": "198.51.100.20"
-    },
-    {
-      "id": "SIM-RELAY-03",
-      "label": "Simulated relay C",
-      "display_ip": "203.0.113.30"
-    }
-  ],
   "limits": {
     "max_events_per_session": 25,
     "batch_max": 25,
     "batch_interval_ms": 700
-  }
+  },
+  "description": "Fictional mock providers. Browser simulation only; no outbound SMS."
 }
