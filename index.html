@@ -1,72 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A local-only SMS API simulation and integration training lab.">
-  <title>LearnEthicalHack · SMS API Demo Lab</title>
+  <meta name="description" content="Local-only SMS API failure simulator.">
+  <title>SMS Demo</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="LearnEthicalHack home"><span class="brand-mark">LE</span><span>LearnEthicalHack</span></a>
-      <span class="status"><i></i> DEMO ENVIRONMENT</span>
-    </header>
-    <main>
-      <section class="hero">
-        <p class="eyebrow">SMS API INTEGRATION PLAYGROUND</p>
-        <h1>SMS API <span>Demo Lab</span></h1>
-        <p class="intro">A modular training dashboard with a JSON-driven provider registry, request validation, provider adapters and response monitoring.</p>
-      </section>
-      <section class="notice" role="note">
-        <strong>Simulation only</strong>
-        <span>All listed providers are fictional. The browser only reads the local JSON configuration; no SMS provider is contacted and no SMS or OTP is sent. Real provider credentials must be stored server-side, never in this public frontend.</span>
-      </section>
-      <section class="layout">
-        <article class="panel compose">
-          <div class="panel-heading"><div><p class="eyebrow">01 / REQUEST BUILDER</p><h2>Configure a demo request</h2></div><span class="tag">MOCK ADAPTER</span></div>
-          <form id="test-form">
-            <label for="phone">Bangladesh test number</label>
-            <input id="phone" name="phone" inputmode="tel" autocomplete="off" placeholder="+8801XXXXXXXXX" maxlength="14" required>
-            <p class="hint">Format validation only. The number is never contacted.</p>
-            <label for="provider">Provider from Sms Api.json</label>
-            <select id="provider" name="provider" disabled><option>Loading demo providers…</option></select>
-            <label for="message">Sample message body</label>
-            <textarea id="message" name="message" rows="3" maxlength="140">Your LearnEthicalHack demo code is 123456.</textarea>
-            <div class="loop-config">
-              <div><label for="batch-count">Batch test events</label><input id="batch-count" type="number" min="1" max="25" value="5" inputmode="numeric"></div>
-              <p class="hint">Maximum 25 local demo events per page session. Stop is always available.</p>
-            </div>
-            <div class="actions">
-              <button class="primary" id="send-btn" type="submit" disabled>Run one demo <span>↗</span></button>
-              <button class="secondary" id="loop-btn" type="button" disabled>Start batch test</button>
-              <button class="danger" id="stop-btn" type="button" disabled>Stop</button>
-              <button class="secondary" id="clear-btn" type="button">Clear logs</button>
-            </div>
-            <p class="limit" id="limit-text">Loading safety limits…</p>
-            <p class="hint" id="config-state" role="status">Reading Sms Api.json…</p>
-          </form>
-        </article>
-        <aside class="panel metrics">
-          <p class="eyebrow">02 / LIVE METRICS</p>
-          <div class="metric"><span>Simulated requests</span><strong id="count">0</strong></div>
-          <div class="metric"><span>Mock successes</span><strong id="success">0</strong></div>
-          <div class="metric"><span>Real SMS sent</span><strong class="zero">0</strong></div>
-          <div class="metric"><span>Active batch</span><strong id="batch-state" class="small-value">No</strong></div>
-          <div class="metric"><span>Last simulated relay</span><strong id="proxy-state" class="small-value">—</strong></div>
-          <div class="divider"></div>
-          <div class="safety"><span class="shield">✓</span><div><strong>Provider adapter boundary</strong><p>Demo adapters run locally. A future live provider must be integrated on a secured backend with server-side credentials, consent checks and provider-specific request mapping.</p></div></div>
-        </aside>
-      </section>
-      <section class="panel logs">
-        <div class="panel-heading"><div><p class="eyebrow">03 / RESPONSE INSPECTOR</p><h2>Activity & delivery events</h2></div><span class="tag" id="log-state">WAITING</span></div>
-        <div class="log-head"><span>TIME</span><span>MOCK PROVIDER / DESTINATION / RELAY</span><span>RESULT</span></div>
-        <div id="log-list" class="log-list"><div class="empty">No events yet. Run a demo request to inspect the mock response flow.</div></div>
-      </section>
-    </main>
-    <footer><span>LearnEthicalHack</span><span>Training use · JSON-driven mock API list · No outbound SMS</span></footer>
-  </div>
+  <main class="simple-shell">
+    <header class="simple-header"><span class="brand-mark">SMS</span><span>SMS Demo</span><span class="status">DEMO MODE</span></header>
+    <section class="simple-panel">
+      <h1>SMS Sender</h1>
+      <p class="simple-note">এটি Demo API simulator। কোনো SMS পাঠানো হয় না; প্রতিটি ডেমো চেষ্টা ব্যর্থ হিসেবে লগ হবে।</p>
+      <form id="test-form">
+        <label for="phone">মোবাইল নম্বর</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX" maxlength="14" autocomplete="off" required>
+        <label for="batch-count">কতবার চেষ্টা করতে চাও?</label>
+        <input id="batch-count" name="count" type="number" min="1" max="25" value="5" required>
+        <button class="primary start-button" id="start-btn" type="submit" disabled>Start</button>
+      </form>
+      <p id="config-state" class="hint" role="status">Demo API list লোড হচ্ছে…</p>
+    </section>
+    <section class="simple-panel results">
+      <h2>লগ</h2>
+      <div class="stats">
+        <div><span>মোট চেষ্টা</span><strong id="attempted">0</strong></div>
+        <div><span>ব্যর্থ</span><strong id="failed">0</strong></div>
+        <div><span>সফল SMS</span><strong>0</strong></div>
+      </div>
+      <div id="log-list" class="simple-logs" aria-live="polite"><p class="empty">এখনো কোনো চেষ্টা করা হয়নি।</p></div>
+    </section>
+    <footer>Demo API only · No real SMS · সর্বোচ্চ ২৫টি simulated attempt</footer>
+  </main>
 </body>
 </html>
