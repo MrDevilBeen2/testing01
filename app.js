@@ -27,7 +27,7 @@
   const logList = document.querySelector("#log-list");
   const logState = document.querySelector("#log-state");
 
-  const validBdFormat = value => /^\\+8801[3-9]\\d{8}$/.test(value.trim());
+  const validBdFormat = value => /^\+8801[3-9]\d{8}$/.test(value.trim());
 
   function updateMetrics() {
     countEl.textContent = String(eventCount);
