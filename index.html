@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LearnEthicalHack — a safe, local SMS security simulation lab.">
+  <title>LearnEthicalHack · SMS Security Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="LearnEthicalHack home"><span class="brand-mark">LE</span><span>LearnEthicalHack</span></a>
+      <span class="status"><i></i> LOCAL SIMULATION</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">CYBERSECURITY TRAINING ENVIRONMENT</p>
+        <h1>SMS Security <span>Lab</span></h1>
+        <p class="intro">Explore how SMS provider integrations, delivery events and abuse controls are modelled — without sending real messages.</p>
+      </section>
+
+      <section class="notice" role="note">
+        <strong>Safe demo only</strong>
+        <span>This lab generates simulated events in your browser. It does not contact SMS gateways, send OTPs, or message any phone number.</span>
+      </section>
+
+      <section class="layout">
+        <article class="panel compose">
+          <div class="panel-heading"><div><p class="eyebrow">01 / TEST CONSOLE</p><h2>Create a simulated event</h2></div><span class="tag">MOCK</span></div>
+          <form id="test-form">
+            <label for="phone">Bangladesh test number</label>
+            <input id="phone" name="phone" inputmode="tel" autocomplete="off" placeholder="+8801XXXXXXXXX" maxlength="14" required>
+            <p class="hint">Use a dummy number format. Nothing will be sent.</p>
+            <label for="provider">Mock provider</label>
+            <select id="provider" name="provider">
+              <option value="Alpha SMS">Alpha SMS · Mock</option>
+              <option value="Delta Notify">Delta Notify · Mock</option>
+              <option value="BD Gateway Demo">BD Gateway Demo · Mock</option>
+            </select>
+            <label for="message">Sample message</label>
+            <textarea id="message" name="message" rows="3" maxlength="140">Your LearnEthicalHack demo code is 123456.</textarea>
+            <div class="actions">
+              <button class="primary" id="send-btn" type="submit">Run demo event <span>↗</span></button>
+              <button class="secondary" id="clear-btn" type="button">Clear logs</button>
+            </div>
+            <p class="limit" id="limit-text">Demo allowance: 0 / 5 events this page session</p>
+          </form>
+        </article>
+
+        <aside class="panel metrics">
+          <p class="eyebrow">02 / LIVE METRICS</p>
+          <div class="metric"><span>Simulated events</span><strong id="count">0</strong></div>
+          <div class="metric"><span>Successful demos</span><strong id="success">0</strong></div>
+          <div class="metric"><span>Real SMS sent</span><strong class="zero">0</strong></div>
+          <div class="divider"></div>
+          <div class="safety"><span class="shield">✓</span><div><strong>Outbound network disabled</strong><p>All provider responses are generated locally by app.js.</p></div></div>
+        </aside>
+      </section>
+
+      <section class="panel logs">
+        <div class="panel-heading"><div><p class="eyebrow">03 / EVENT STREAM</p><h2>Activity log</h2></div><span class="tag" id="log-state">WAITING</span></div>
+        <div class="log-head"><span>TIME</span><span>PROVIDER / DESTINATION</span><span>RESULT</span></div>
+        <div id="log-list" class="log-list"><div class="empty">No events yet. Run a demo event to inspect the simulated delivery flow.</div></div>
+      </section>
+    </main>
+    <footer><span>LearnEthicalHack</span><span>Educational use · Mock data only</span></footer>
+  </div>
+</body>
+</html>
